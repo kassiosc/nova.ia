@@ -1,4 +1,4 @@
-﻿fastapi
+fastapi
 uvicorn[standard]
 pydantic
 psutil
@@ -7,3 +7,13 @@ python-dotenv
 Send2Trash
 pywebview
 pyinstaller
+
+# Permite receber vídeos e outros arquivos via multipart no FastAPI
+python-multipart
+
+# Bibliotecas para documentos e monitoramento de hardware
+pypdf
+python-docx
+openpyxl
+reportlab
+HardwareMonitor

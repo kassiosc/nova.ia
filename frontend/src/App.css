@@ -1,190 +1,614 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
-
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+/* Estrutura principal do aplicativo */
+.nova-app {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  overflow: hidden;
+  background: radial-gradient(circle at 65% 15%, rgba(109, 93, 252, 0.06), transparent 45%), var(--bg-app);
 }
 
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
-}
-
-#center {
+/* Barra lateral esquerda */
+.nova-sidebar {
+  width: 245px;
+  min-width: 245px;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
-  gap: 25px;
-  place-content: center;
+  padding: 14px 12px;
+  gap: 10px;
+}
+
+.nova-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 4px 8px;
+}
+
+.nova-brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #7e70ff, #5544d6);
+  display: grid;
   place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
+  flex-shrink: 0;
+  box-shadow: 0 6px 20px rgba(109, 93, 252, 0.3);
 }
 
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
+.nova-brand-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.2;
 }
 
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
+.nova-brand-sub {
+  font-size: 11px;
+  color: var(--text-muted);
 }
 
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
-}
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
-  position: relative;
+/* Botão "+ Nova conversa" */
+.nova-new-chat-btn {
   width: 100%;
-
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
-
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
-  }
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #3c366b;
+  background: #201e36;
+  color: #f4f3ff;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s, border-color 0.2s;
 }
 
+.nova-new-chat-btn:hover {
+  background: #282544;
+  border-color: #5b529e;
+}
 
-/* Respostas formatadas da NOVA AI */
+/* Seções e itens de navegação da barra lateral */
+.nova-side-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  padding: 6px 8px 2px;
+  text-transform: uppercase;
+}
+
+.nova-history-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 6px 8px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+
+.nova-history-list {
+  flex: 1;
+  min-height: 48px;
+  max-height: 170px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nova-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nova-nav-item {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #b4b9cc;
+  border-radius: 9px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  transition: background 0.15s, color 0.15s;
+}
+
+.nova-nav-item:hover {
+  background: #1b1d28;
+  color: #ffffff;
+}
+
+.nova-nav-item.active {
+  background: #1f2233;
+  border-color: #2f334a;
+  color: #ffffff;
+}
+
+.nova-nav-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7c6dfa;
+  margin-left: auto;
+  box-shadow: 0 0 8px #7c6dfa;
+}
+
+/* Card de telemetria no rodapé da barra lateral */
+.nova-sidebar-status {
+  margin-top: auto;
+  background: #171923;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.nova-status-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--status-green);
+}
+
+.nova-status-line.offline {
+  color: var(--status-red);
+}
+
+.nova-dot-green {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--status-green);
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
+}
+
+.nova-dot-red {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--status-red);
+}
+
+/* Área principal e cabeçalho superior */
+.nova-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.nova-topbar {
+  height: 58px;
+  min-height: 58px;
+  padding: 0 22px;
+  border-bottom: 1px solid #1f222e;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Seletor central de modelo no topo */
+.nova-model-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #181a24;
+  border: 1px solid #2b2f42;
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 12px;
+  color: #e4e6f0;
+}
+
+.nova-model-pill select {
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: #f3f4f8;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nova-model-pill select option {
+  background: #181a24;
+  color: #f3f4f8;
+}
+
+/* Componentes genéricos reutilizáveis */
+.nova-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.nova-btn {
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 7px 12px;
+  background: #202331;
+  color: #eceef7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.nova-btn:hover:not(:disabled) {
+  background: #282c3d;
+  border-color: #464c68;
+}
+
+.nova-btn-primary {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.nova-btn-primary:hover:not(:disabled) {
+  background: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
+}
+
+.nova-input {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 10px 13px;
+  color: #ffffff;
+  outline: none;
+  font-size: 13px;
+}
+
+.nova-input:focus {
+  border-color: var(--accent-primary);
+}
+
+.nova-muted {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* Tela inicial do Chat (Espaço de conversa) */
+.nova-chat-hero {
+  min-height: 54vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px 0;
+}
+
+.nova-hero-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #7c6dfa, #5645d8);
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+  box-shadow: 0 12px 36px rgba(109, 93, 252, 0.35);
+}
+
+.nova-hero-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  letter-spacing: -0.3px;
+}
+
+.nova-hero-sub {
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  max-width: 470px;
+  line-height: 1.6;
+  margin: 0 0 26px;
+}
+
+/* Grade 2x2 de sugestões do chat */
+.nova-prompt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 660px;
+}
+
+.nova-prompt-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 15px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  text-align: left;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+
+.nova-prompt-card:hover,
+.nova-prompt-card.featured {
+  border-color: #5b4ce6;
+  background: #1a1c28;
+}
+
+.nova-prompt-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #202334;
+  color: #848eff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.nova-prompt-tag {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #222534;
+  color: #9ba1b8;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Atalhos horizontais abaixo dos cards do chat */
+.nova-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 16px;
+  max-width: 680px;
+}
+
+.nova-chip {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  padding: 7px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #d6d9e6;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.nova-chip:hover {
+  background: var(--bg-surface-hover);
+  border-color: #454a66;
+}
+
+/* Caixa de envio de mensagem (Composer) */
+.nova-composer {
+  max-width: 760px;
+  margin: 0 auto;
+  background: var(--bg-surface);
+  border: 1px solid #2d3145;
+  border-radius: 16px;
+  padding: 11px 13px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.nova-composer-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.nova-options-btn {
+  background: var(--accent-primary);
+  border: 0;
+  border-radius: 8px;
+  padding: 5px 11px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nova-slash-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: #222534;
+  color: var(--text-secondary);
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+}
+
+/* Tela Central do Windows */
+.nova-windows-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.nova-section-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.nova-hw-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.nova-hw-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 75%;
+}
+
+.nova-hw-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nova-hw-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #f3f4f8;
+}
+
+.nova-hw-main {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.nova-hw-line {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Barras de progresso de RAM e Armazenamento */
+.nova-bar-track {
+  height: 6px;
+  width: 100%;
+  background: #252938;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.nova-bar-fill-purple {
+  height: 100%;
+  background: linear-gradient(90deg, #6355e8, #8375ff);
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+.nova-bar-fill-amber {
+  height: 100%;
+  background: linear-gradient(90deg, #d9822b, #f59e0b);
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+/* Selo verde de temperatura normal */
+.nova-badge-normal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.32);
+  color: var(--status-green);
+  font-size: 11.5px;
+  font-weight: 600;
+  width: fit-content;
+}
+
+/* Grade 3x2 da Central de Ferramentas */
+.nova-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.nova-tool-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: border-color 0.2s;
+}
+
+.nova-tool-card:hover {
+  border-color: #3a3f58;
+}
+
+.nova-tool-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.nova-tool-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #1f2232;
+  color: #7c8aff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* Botão flutuante inferior direito na Central do Windows */
+.nova-floating-ask {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #1a1d29;
+  border: 1px solid #2e3347;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #e4e7f2;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.nova-floating-ask:hover {
+  border-color: #5b4ce6;
+  background: #202334;
+}
+
+/* Formatação Markdown das respostas da NOVA AI */
 .nova-markdown {
   user-select: text;
   -webkit-user-select: text;
@@ -225,12 +649,12 @@
 }
 
 .nova-markdown strong {
-  color: #fff;
+  color: #ffffff;
   font-weight: 700;
 }
 
 .nova-markdown blockquote {
-  border-left: 3px solid #705cf6;
+  border-left: 3px solid var(--accent-primary);
   margin: 12px 0;
   padding: 8px 14px;
   color: #b9bac6;
@@ -249,7 +673,7 @@
 
 .nova-markdown code {
   font-family: Consolas, monospace;
-  font-size: .9em;
+  font-size: 0.9em;
 }
 
 .nova-markdown :not(pre) > code {
@@ -280,4 +704,241 @@
 
 .nova-markdown th {
   background: #202127;
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 1120px) {
+  .nova-hw-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nova-hw-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 100%;
+  }
+  .nova-tools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .nova-sidebar {
+    position: absolute;
+    z-index: 30;
+    height: 100%;
+    width: min(260px, calc(100vw - 56px));
+    min-width: 0;
+    box-shadow: 15px 0 40px rgba(0, 0, 0, 0.65);
+  }
+  .nova-prompt-grid,
+  .nova-hw-grid-4,
+  .nova-hw-grid-3,
+  .nova-tools-grid {
+    grid-template-columns: 1fr;
+  }
+  .nova-model-pill {
+    display: none;
+  }
+}
+/* Central de Ajuda: apresentação inicial e consulta pelo cabeçalho. */
+.nova-help-trigger {
+  padding: 7px 10px;
+  color: var(--text-secondary);
+  background: transparent;
+}
+
+.nova-help-trigger:hover {
+  color: var(--accent-primary);
+}
+
+.nova-help-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(5, 7, 15, 0.78);
+  backdrop-filter: blur(7px);
+}
+
+.nova-help-modal {
+  width: min(790px, 100%);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+}
+
+.nova-help-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.nova-help-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.nova-help-heading strong {
+  font-size: 17px;
+  color: var(--text-primary);
+}
+
+.nova-help-heading p {
+  margin: 5px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.nova-help-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.14);
+  border: 1px solid rgba(129, 140, 248, 0.25);
+  border-radius: 12px;
+}
+
+.nova-help-close {
+  padding: 7px;
+  flex-shrink: 0;
+}
+
+.nova-help-content {
+  padding: 20px 22px;
+  overflow-y: auto;
+}
+
+.nova-help-intro {
+  margin-bottom: 17px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.nova-help-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.nova-help-card {
+  min-width: 0;
+  padding: 14px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: 11px;
+}
+
+.nova-help-card > svg {
+  color: #818cf8;
+  margin-bottom: 9px;
+}
+
+.nova-help-card strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
+.nova-help-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.nova-help-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px;
+  color: var(--text-secondary);
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(129, 140, 248, 0.2);
+  border-radius: 10px;
+}
+
+.nova-help-tip svg {
+  flex-shrink: 0;
+  color: #818cf8;
+}
+
+.nova-help-tip p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.nova-help-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 22px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.nova-help-preference {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.nova-help-preference input {
+  accent-color: var(--accent-primary);
+}
+
+@media (max-width: 760px) {
+  .nova-help-overlay {
+    padding: 10px;
+  }
+
+  .nova-help-modal {
+    max-height: 94vh;
+  }
+
+  .nova-help-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nova-help-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .nova-help-footer button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .nova-help-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nova-help-header,
+  .nova-help-content,
+  .nova-help-footer {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
 }

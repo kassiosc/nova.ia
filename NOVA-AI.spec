@@ -3,10 +3,39 @@ from PyInstaller.utils.hooks import collect_all
 
 datas = [('frontend/dist', 'frontend/dist')]
 binaries = []
-hiddenimports = ['backend.main', 'backend.permissions', 'uvicorn.logging', 'uvicorn.loops', 'uvicorn.protocols.http', 'uvicorn.protocols.websockets']
+hiddenimports = ['backend.main', 'backend.user_config', 'backend.permissions', 'uvicorn.logging', 'uvicorn.loops', 'uvicorn.protocols.http', 'uvicorn.protocols.websockets']
+# Coleta os componentes do WebView2 usados pela interface desktop.
 tmp_ret = collect_all('webview')
 datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 
+# Coleta os dados do HardwareMonitor sem duplicar DLLs.
+from pathlib import Path
+from PyInstaller.utils.hooks import collect_submodules
+import clr_loader
+
+tmp_ret = collect_all('HardwareMonitor')
+datas += [
+    item for item in tmp_ret[0]
+    if Path(item[0]).suffix.lower() != '.dll'
+]
+binaries += tmp_ret[1]
+hiddenimports += tmp_ret[2]
+hiddenimports += ['HardwareMonitor.Util']
+
+# Garante a inclus?o dos m?dulos internos do clr_loader.
+hiddenimports += collect_submodules('clr_loader')
+
+# Inclui somente a DLL AMD64 usada pelo Python de 64 bits.
+clr_loader_dll = (
+    Path(clr_loader.__file__).parent
+    / 'ffi' / 'dlls' / 'amd64' / 'ClrLoader.dll'
+)
+if not clr_loader_dll.is_file():
+    raise FileNotFoundError(f'DLL do clr_loader n?o encontrada: {clr_loader_dll}')
+binaries.append((
+    str(clr_loader_dll),
+    'clr_loader/ffi/dlls/amd64'
+))
 
 a = Analysis(
     ['backend/desktop.py'],

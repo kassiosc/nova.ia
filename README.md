@@ -2,89 +2,227 @@
 
 ### Seu assistente de inteligência artificial para Windows
 
-A **NOVA-AI** é um assistente de inteligência artificial desenvolvido para Windows, com o objetivo de unir conversas com IA e automação de tarefas no computador.
+A **NOVA-AI** é um assistente de inteligência artificial desenvolvido para Windows, criado para integrar conversas com IA, gerenciamento do computador e automação de tarefas em uma única aplicação desktop.
 
-O projeto combina modelos de inteligência artificial locais e serviços em nuvem, oferecendo uma interface desktop para interagir com a IA e solicitar operações no sistema.
+O projeto combina modelos de inteligência artificial locais e serviços em nuvem, permitindo que o usuário interaja com o computador por meio de linguagem natural.
 
-A proposta é permitir que o usuário utilize linguagem natural para fazer perguntas, gerenciar arquivos, pesquisar aplicativos e executar diferentes tarefas com autorização.
+Mais do que responder perguntas, a NOVA-AI foi projetada para utilizar ferramentas do sistema operacional, auxiliar na organização de arquivos, gerenciar aplicativos, consultar informações do computador e realizar operações mediante autorização.
+
+O objetivo é tornar tarefas técnicas e administrativas do Windows mais acessíveis, organizadas e simples de executar.
 
 ---
 
 ## Índice
 
 - [Sobre o projeto](#sobre-o-projeto)
-- [Funcionalidades](#funcionalidades)
+- [Principais funcionalidades](#principais-funcionalidades)
+- [Inteligência artificial](#inteligência-artificial)
+- [Central Windows](#central-windows)
+- [Gerenciamento de arquivos](#gerenciamento-de-arquivos)
+- [Gerenciamento de aplicativos](#gerenciamento-de-aplicativos)
 - [Tecnologias utilizadas](#tecnologias-utilizadas)
 - [Requisitos](#requisitos)
 - [Instalação para usuários](#instalação-para-usuários)
 - [Instalação para desenvolvedores](#instalação-para-desenvolvedores)
-- [Configuração da inteligência artificial](#configuração-da-inteligência-artificial)
+- [Configuração dos provedores de IA](#configuração-dos-provedores-de-ia)
 - [Como utilizar](#como-utilizar)
 - [Estrutura do projeto](#estrutura-do-projeto)
 - [Armazenamento de dados](#armazenamento-de-dados)
 - [Segurança e privacidade](#segurança-e-privacidade)
+- [Testes](#testes)
 - [Solução de problemas](#solução-de-problemas)
 - [Contribuições](#contribuições)
 - [Licença](#licença)
+- [Sobre o desenvolvedor](#sobre-o-desenvolvedor)
 
 ---
 
 ## Sobre o projeto
 
-A NOVA-AI foi desenvolvida como um projeto integrador na área de Tecnologia da Informação e Desenvolvimento de Sistemas.
+A NOVA-AI é um projeto integrador desenvolvido na área de Tecnologia da Informação e Desenvolvimento de Sistemas.
 
-Diferentemente de um chatbot convencional, o projeto busca permitir que a inteligência artificial interaja com ferramentas do próprio computador.
+Sua proposta é aproximar a inteligência artificial das tarefas realizadas diariamente no computador.
 
-O aplicativo possui uma arquitetura dividida em duas partes:
+Enquanto um chatbot convencional se concentra principalmente em conversas, a NOVA-AI também possui ferramentas que permitem interagir com recursos do Windows.
 
-- **Frontend:** responsável pela interface e interação com o usuário.
-- **Backend:** responsável pelo processamento das solicitações, comunicação com os modelos de IA e execução das ferramentas.
+A aplicação possui uma arquitetura dividida em duas partes principais:
 
-O objetivo é desenvolver um assistente que possa auxiliar em atividades cotidianas, técnicas e de produtividade.
+- **Frontend:** interface gráfica responsável pela interação com o usuário.
+- **Backend:** responsável pelo processamento das solicitações, comunicação com os provedores de IA, gerenciamento de dados e execução das ferramentas.
 
-## Funcionalidades
+O projeto utiliza uma API local para conectar essas partes e organizar as operações realizadas pelo assistente.
 
-Entre os recursos implementados ou em desenvolvimento estão:
+### Objetivos do projeto
+
+- Integrar inteligência artificial ao ambiente Windows.
+- Simplificar tarefas administrativas e cotidianas.
+- Facilitar o gerenciamento de arquivos e aplicativos.
+- Centralizar ferramentas úteis do sistema operacional.
+- Permitir a utilização de modelos locais e serviços em nuvem.
+- Desenvolver mecanismos de autorização para operações realizadas pelo assistente.
+
+---
+
+## Principais funcionalidades
 
 ### Inteligência artificial
 
 - Integração com Google Gemini.
-- Integração com Ollama para execução de modelos locais.
-- Comunicação com modelos de inteligência artificial por meio de uma interface de chat.
-- Histórico de conversas armazenado localmente.
-- Possibilidade de trabalhar com diferentes provedores de IA.
+- Integração com Ollama.
+- Utilização de modelos locais e modelos em nuvem.
+- Seleção de provedor de inteligência artificial.
+- Modo automático de utilização dos provedores disponíveis.
+- Alternativa de processamento local quando configurada.
+- Histórico de conversas.
+- Memória organizada por perfil.
+- Análise de imagens.
+- Análise de vídeos.
 
 ### Gerenciamento de arquivos
 
-A NOVA-AI possui ferramentas para operações como:
+- Listagem de arquivos e pastas.
+- Pesquisa e organização de arquivos.
+- Criação de arquivos.
+- Criação de pastas.
+- Leitura de documentos.
+- Edição de arquivos de texto.
+- Renomeação de arquivos.
+- Movimentação de arquivos.
+- Exclusão com mecanismos de proteção.
+- Download de arquivos, quando permitido.
+- Visualização de formatos compatíveis.
 
-- Criar arquivos e pastas.
-- Ler arquivos.
-- Editar arquivos.
-- Renomear arquivos.
-- Mover arquivos.
-- Organizar arquivos.
-- Baixar arquivos.
-- Excluir arquivos.
-
-As operações dependem das permissões disponíveis e das confirmações solicitadas pelo aplicativo.
+Entre os formatos de documentos contemplados estão TXT, MD, JSON, CSV, PDF, DOCX e XLSX, conforme as ferramentas disponíveis.
 
 ### Gerenciamento de aplicativos
 
-A integração com o Windows Package Manager (WinGet) permite trabalhar com operações como:
+Integração com o Windows Package Manager (WinGet).
 
-- Pesquisar aplicativos disponíveis.
-- Consultar informações dos pacotes.
-- Verificar aplicativos instalados.
-- Solicitar a instalação de aplicativos.
+Recursos:
 
-A disponibilidade depende do WinGet, da conexão com a internet e das permissões do Windows.
+- Pesquisa de aplicativos.
+- Consulta de informações dos pacotes.
+- Listagem de aplicativos instalados.
+- Instalação de aplicativos.
+- Desinstalação de aplicativos.
+- Validação de pacotes antes da instalação.
+- Proteções contra operações ambíguas e remoção de componentes protegidos.
 
-### Ambiente de trabalho
+As operações que alteram o computador dependem das validações e autorizações aplicáveis.
 
-O projeto também possui uma área de trabalho utilizada pelo backend para armazenar e organizar arquivos relacionados às operações do assistente.
+### Histórico e memória
 
-**Observação:** a disponibilidade de cada recurso pode variar conforme a versão instalada.
+A NOVA-AI possui mecanismos para organizar conversas e informações armazenadas localmente.
+
+Recursos:
+
+- Histórico de conversas.
+- Organização por conversação.
+- Gerenciamento de memória.
+- Separação de dados por perfil.
+- Armazenamento local das informações da aplicação.
+
+---
+
+## Central Windows
+
+A Central Windows reúne ferramentas voltadas à consulta, manutenção e gerenciamento do sistema operacional.
+
+A proposta é facilitar o acesso a informações e operações que normalmente exigiriam a utilização de diferentes ferramentas do Windows.
+
+### Informações do computador
+
+Permite consultar informações sobre o ambiente de hardware e sistema, incluindo dados como:
+
+- Processador.
+- Memória RAM.
+- Armazenamento.
+- Sistema operacional.
+- Informações gerais do computador.
+
+### Central de Drivers
+
+A Central de Drivers permite consultar os drivers instalados e verificar atualizações disponibilizadas pelo Windows Update.
+
+Recursos:
+
+- Listagem dos drivers instalados.
+- Consulta de informações dos dispositivos.
+- Identificação de fabricante e versão.
+- Consulta de datas e informações disponíveis.
+- Filtros para facilitar a localização de drivers.
+- Pesquisa de atualizações oferecidas pelo Windows Update.
+
+A disponibilidade das atualizações depende do próprio Windows Update e dos dispositivos identificados pelo sistema.
+
+### Central de Limpeza
+
+A Central de Limpeza foi desenvolvida para analisar arquivos temporários e identificar possíveis oportunidades de liberação de espaço.
+
+Recursos:
+
+- Análise de arquivos temporários.
+- Identificação de candidatos à limpeza.
+- Estimativa do espaço que pode ser liberado.
+- Apresentação de relatórios.
+- Preparação de propostas para operações de limpeza.
+- Execução de operações autorizadas.
+
+A análise e a exclusão são etapas distintas. A identificação de arquivos não significa que eles serão removidos automaticamente.
+
+---
+
+## Gerenciamento de arquivos
+
+O gerenciamento de arquivos é uma das funcionalidades centrais da NOVA-AI.
+
+O assistente pode utilizar ferramentas específicas para trabalhar com arquivos dentro dos locais autorizados.
+
+As operações são submetidas às regras de permissões e validações do backend.
+
+### Área de trabalho
+
+A aplicação possui uma área de trabalho própria, utilizada para organizar arquivos relacionados às operações do assistente.
+
+### Documentos
+
+O sistema contempla operações de leitura e criação de documentos em formatos compatíveis.
+
+Entre eles:
+
+- TXT: arquivos de texto.
+- MD: documentos Markdown.
+- JSON: arquivos estruturados.
+- CSV: dados separados por delimitadores.
+- PDF: documentos portáteis.
+- DOCX: documentos do Microsoft Word.
+- XLSX: planilhas do Microsoft Excel.
+
+A edição direta é destinada aos formatos de texto compatíveis. Documentos estruturados, como PDF, DOCX e XLSX, possuem regras específicas para leitura e criação.
+
+---
+
+## Gerenciamento de aplicativos
+
+A integração com o WinGet permite que a NOVA-AI consulte e gerencie aplicativos disponíveis no Windows.
+
+O fluxo de gerenciamento utiliza validações para reduzir riscos de instalação ou remoção incorreta.
+
+### Instalação
+
+1. O usuário solicita a pesquisa de um aplicativo.
+2. A aplicação consulta os pacotes disponíveis.
+3. O resultado é apresentado ao usuário.
+4. Uma proposta de instalação pode ser preparada.
+5. O usuário revisa e autoriza a operação.
+
+### Desinstalação
+
+A desinstalação também utiliza validações e confirmação explícita.
+
+Componentes protegidos pelo sistema não devem ser removidos por meio da ferramenta.
+
+A execução depende da disponibilidade do WinGet e das condições do ambiente Windows.
 
 ---
 
@@ -95,71 +233,84 @@ O projeto também possui uma área de trabalho utilizada pelo backend para armaz
 | Tecnologia | Utilização |
 |---|---|
 | Python | Linguagem principal |
-| FastAPI | API local |
+| FastAPI | Desenvolvimento da API |
 | Uvicorn | Servidor da aplicação |
-| PyWebView | Interface desktop |
+| PyWebView | Integração com a interface desktop |
 | SQLite | Banco de dados local |
-| Requests | Comunicação HTTP |
 | Pydantic | Validação de dados |
-| Python-dotenv | Configurações de ambiente |
-| PSUtil | Informações e gerenciamento de processos |
-| Send2Trash | Operações de exclusão |
+| Requests | Comunicação HTTP |
+| PSUtil | Informações do sistema |
+| Send2Trash | Operações de exclusão para a Lixeira |
+| PowerShell | Integração com recursos do Windows |
 
 ### Frontend
 
 | Tecnologia | Utilização |
 |---|---|
-| React | Interface |
-| TypeScript | Desenvolvimento tipado |
-| Vite | Build e desenvolvimento |
-| Tailwind CSS | Estilização |
+| React | Construção da interface |
+| TypeScript | Tipagem e organização do código |
+| Vite | Desenvolvimento e build |
 | Lucide React | Ícones |
-| React Markdown | Exibição de conteúdo Markdown |
+| React Markdown | Renderização de conteúdo Markdown |
 
 ### Inteligência artificial
 
 - Google Gemini API.
 - Ollama.
-- Modelos locais compatíveis com Ollama.
+- Modelos compatíveis com Ollama.
+
+### Ferramentas de desenvolvimento e distribuição
+
+- Git e GitHub.
+- Node.js e npm.
+- PyInstaller.
+- Inno Setup.
 
 ---
 
 ## Requisitos
 
-### Para utilizar a versão compilada
+### Para utilizar a aplicação
 
 - Windows 10 ou Windows 11 de 64 bits.
-- Memória RAM suficiente para o modelo de IA escolhido.
-- Conexão com a internet para utilizar serviços em nuvem e baixar aplicativos.
-- Chave de API do Gemini, caso queira utilizar esse provedor.
-- Ollama instalado e configurado para utilizar modelos locais, quando necessário.
+- Espaço disponível para a aplicação e seus dados.
+- Memória suficiente para as operações realizadas.
+- Conexão com a internet para serviços em nuvem e operações que dependam de acesso externo.
+- Chave de API do Gemini, caso esse provedor seja utilizado.
+- Ollama instalado e configurado, caso sejam utilizados modelos locais.
 
-A execução local de modelos depende também do hardware disponível, especialmente da memória RAM e da memória de vídeo.
+O desempenho dos modelos locais depende principalmente do hardware disponível, incluindo processador, memória RAM e GPU.
 
 ### Para executar o código-fonte
 
 - Windows 10 ou Windows 11.
-- Python.
+- Python compatível com as dependências do projeto.
 - Node.js e npm.
 - Git.
-- Ollama, caso queira utilizar modelos locais.
+- Ollama, opcionalmente.
 
-Versões utilizadas durante o desenvolvimento incluem Python 3.15 e Node.js 24. A compatibilidade de outras versões deve ser verificada conforme as dependências do projeto.
+As versões utilizadas durante o desenvolvimento incluem Python 3.15 e Node.js 24.
+
+A compatibilidade com outras versões deve ser verificada conforme as dependências e a configuração do ambiente.
 
 ---
 
 ## Instalação para usuários
 
-Quando uma versão compilada estiver publicada na seção **Releases** deste repositório, o usuário poderá baixar o instalador disponibilizado.
+Quando uma versão compilada estiver disponibilizada na seção **Releases** do GitHub, será possível instalar a NOVA-AI por meio do instalador publicado.
 
-1. Acesse a página de Releases do projeto.
-2. Baixe a versão mais recente do instalador.
-3. Execute o instalador.
-4. Siga as instruções apresentadas.
-5. Abra a NOVA-AI após a instalação.
+Procedimento:
+
+1. Acesse a seção Releases do repositório.
+2. Baixe o instalador disponibilizado.
+3. Execute o arquivo.
+4. Siga as instruções de instalação.
+5. Abra a NOVA-AI.
 6. Configure o provedor de inteligência artificial desejado.
 
-Não baixe executáveis de fontes desconhecidas.
+Utilize somente arquivos disponibilizados nos canais oficiais do projeto.
+
+**Observação:** a publicação de uma versão compilada depende da conclusão dos testes e da disponibilização oficial do instalador.
 
 ---
 
@@ -179,7 +330,7 @@ Entre na pasta:
 cd NOVA-AI
 ```
 
-### 2. Criar o ambiente virtual Python
+### 2. Criar o ambiente virtual
 
 ```powershell
 python -m venv .venv
@@ -199,33 +350,28 @@ pip install -r requirements.txt
 
 ### 4. Instalar as dependências do frontend
 
-Entre na pasta:
-
 ```powershell
 cd frontend
-```
-
-Instale as dependências:
-
-```powershell
 npm install
 ```
 
-Depois volte para a raiz:
+Volte à raiz do projeto:
 
 ```powershell
 cd ..
 ```
 
-### 5. Configurar as variáveis de ambiente
+### 5. Configurar a aplicação
 
-Crie uma cópia do arquivo de exemplo:
+Consulte o arquivo de exemplo:
 
-```powershell
-Copy-Item backend\.env.example backend\.env
+```text
+backend/.env.example
 ```
 
-Edite o arquivo `backend/.env` e informe suas configurações.
+Caso sejam necessárias configurações adicionais de ambiente, utilize esse arquivo como referência.
+
+As credenciais dos provedores devem ser configuradas pelos mecanismos disponíveis na aplicação. Não publique chaves ou credenciais no repositório.
 
 ### 6. Executar a aplicação
 
@@ -235,37 +381,35 @@ Na raiz do projeto, com o ambiente virtual ativado:
 python -m backend.desktop
 ```
 
-O backend será iniciado pelo aplicativo desktop.
+O módulo desktop realiza a inicialização do ambiente da aplicação, incluindo o backend local.
 
 ---
 
-## Configuração da inteligência artificial
+## Configuração dos provedores de IA
 
-A NOVA-AI utiliza dois provedores principais.
+A NOVA-AI possui integração com dois provedores principais.
 
 ### Google Gemini
 
-O Gemini permite utilizar modelos de inteligência artificial hospedados na nuvem.
+O Google Gemini permite utilizar modelos de inteligência artificial hospedados na infraestrutura do Google.
 
-Para utilizar:
+Para configurar:
 
 1. Acesse o Google AI Studio.
 2. Gere uma chave de API.
-3. Abra o arquivo `backend/.env`.
-4. Configure sua chave.
-
-Exemplo:
-
-```env
-GEMINI_API_KEY=SUA_CHAVE_AQUI
-GEMINI_MODEL=gemini-3.5-flash-lite
-```
+3. Abra as configurações da NOVA-AI.
+4. Acesse as configurações dos provedores.
+5. Informe a chave de API.
+6. Selecione o modelo disponível.
+7. Utilize a opção de teste de conexão.
 
 Site oficial:
 
 https://aistudio.google.com/
 
-Cada usuário deve utilizar sua própria chave de API e respeitar os limites e condições do serviço do Google.
+A chave configurada pela aplicação utiliza armazenamento protegido no Windows.
+
+Cada usuário deve respeitar as condições de utilização, limites e políticas do serviço do Google.
 
 **Nunca publique sua chave de API no GitHub.**
 
@@ -277,44 +421,46 @@ Site oficial:
 
 https://ollama.com/
 
-Após instalar o Ollama, abra o terminal e baixe um modelo compatível:
+Depois de instalar o Ollama, é possível baixar um modelo pelo terminal:
 
 ```powershell
 ollama pull qwen2.5:3b
 ```
 
-Exemplo de configuração:
-
-```env
-OLLAMA_URL=http://127.0.0.1:11434
-OLLAMA_MODEL=qwen2.5:3b
-```
-
-Para verificar os modelos disponíveis:
+Para consultar os modelos instalados:
 
 ```powershell
 ollama list
 ```
 
-Para verificar se o servidor está respondendo:
+Para verificar a disponibilidade do servidor local:
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:11434/api/tags
 ```
 
-**Importante:** a execução de modelos locais depende do hardware, dos drivers e da compatibilidade entre o Ollama e a GPU.
+A configuração do provedor e a seleção do modelo podem ser realizadas nas configurações da NOVA-AI.
+
+O desempenho depende dos recursos de hardware disponíveis e da compatibilidade do modelo escolhido.
+
+### Modo automático
+
+O modo automático permite que a aplicação utilize os provedores conforme a configuração e a disponibilidade.
+
+A estratégia de seleção e fallback depende das configurações implementadas no backend.
 
 ---
 
 ## Como utilizar
 
-Depois de iniciar a NOVA-AI:
+Depois de iniciar a aplicação:
 
-1. Abra o aplicativo.
-2. Selecione ou configure o provedor de IA disponível.
+1. Abra a NOVA-AI.
+2. Configure ou selecione o provedor de inteligência artificial.
 3. Inicie uma conversa.
 4. Escreva sua solicitação em linguagem natural.
-5. Quando uma operação exigir autorização, revise a ação antes de confirmar.
+5. Revise as propostas de operações quando forem apresentadas.
+6. Autorize somente as ações que desejar executar.
 
 ### Exemplos de solicitações
 
@@ -324,35 +470,61 @@ Depois de iniciar a NOVA-AI:
 Explique a diferença entre memória RAM e armazenamento SSD.
 ```
 
-**Gerenciamento de arquivos:**
+**Informações do computador:**
+
+```text
+Mostre as informações do meu computador.
+```
+
+**Drivers:**
+
+```text
+Liste os drivers instalados.
+```
+
+**Atualizações:**
+
+```text
+Verifique se existem atualizações de drivers disponíveis.
+```
+
+**Limpeza:**
+
+```text
+Analise os arquivos temporários do Windows e informe quanto espaço pode ser liberado.
+```
+
+**Gerenciamento de aplicativos:**
+
+```text
+Pesquise aplicativos de edição de código disponíveis pelo WinGet.
+```
+
+**Arquivos:**
 
 ```text
 Crie uma pasta chamada Projetos na minha área de trabalho.
 ```
 
-**Organização:**
+**Documentos:**
 
 ```text
-Organize os arquivos da minha pasta Downloads por categoria.
+Crie um documento com um resumo sobre segurança digital.
 ```
 
-**Pesquisa de aplicativos:**
+**Vídeos:**
 
 ```text
-Pesquise aplicativos de edição de código que posso instalar pelo WinGet.
+Analise este vídeo e apresente um resumo do conteúdo.
 ```
 
-**Informações técnicas:**
-
-```text
-Verifique informações sobre o meu computador.
-```
-
-Os exemplos demonstram o tipo de solicitação pretendido. A execução depende das ferramentas disponíveis, das permissões e da versão do aplicativo.
+A execução depende das ferramentas disponíveis, dos arquivos selecionados, das permissões e da configuração da aplicação.
 
 ---
 
 ## Estrutura do projeto
+
+A estrutura principal do repositório está organizada da seguinte maneira:
 
 ```text
 NOVA-AI/
@@ -362,54 +534,58 @@ NOVA-AI/
 │   ├── main.py
 │   ├── tools.py
 │   ├── permissions.py
-│   ├── .env.example
-│   └── ...
+│   ├── user_config.py
+│   ├── driver_routing.py
+│   └── .env.example
 │
 ├── frontend/
 │   ├── src/
+│   │   ├── assets/
+│   │   ├── App.tsx
+│   │   ├── App.css
+│   │   └── index.css
 │   ├── public/
-│   ├── package.json
-│   └── ...
+│   └── package.json
 │
 ├── instalador/
-│   ├── identidade/
-│   ├── NOVA-AI.iss
-│   └── ...
+│   └── identidade/
+│       └── NOVA-AI.iss
 │
-├── docs/
+├── tests/
 │
 ├── .gitignore
+├── LICENSE
 ├── NOVA-AI.spec
 ├── requirements.txt
 ├── INICIAR_NOVA_AI.bat
-├── README.md
-├── corrigir_nova.py
-└── update_nova.py
+└── README.md
 ```
+
+A estrutura apresentada representa os principais diretórios e arquivos do projeto. Outros arquivos de configuração e recursos podem existir conforme a versão.
 
 ### Principais arquivos
 
 | Arquivo | Responsabilidade |
 |---|---|
 | `backend/desktop.py` | Inicialização da aplicação desktop |
-| `backend/main.py` | API, comunicação com IA e rotas |
-| `backend/tools.py` | Ferramentas e operações |
-| `backend/permissions.py` | Permissões e validações |
-| `frontend/src/` | Interface do aplicativo |
+| `backend/main.py` | API, rotas e integração com IA |
+| `backend/tools.py` | Ferramentas e operações do sistema |
+| `backend/permissions.py` | Controle de caminhos e permissões |
+| `backend/user_config.py` | Configurações protegidas dos provedores |
+| `backend/driver_routing.py` | Reconhecimento de solicitações relacionadas a drivers |
+| `frontend/src/App.tsx` | Interface principal |
 | `requirements.txt` | Dependências Python |
-| `frontend/package.json` | Dependências e scripts frontend |
+| `frontend/package.json` | Dependências e scripts do frontend |
 | `NOVA-AI.spec` | Configuração do PyInstaller |
-| `instalador/NOVA-AI.iss` | Configuração do instalador Inno Setup |
+| `LICENSE` | Termos da licença MIT |
 
 ---
 
 ## Armazenamento de dados
 
-A NOVA-AI utiliza SQLite para armazenar informações localmente.
+A NOVA-AI utiliza armazenamento local para organizar informações da aplicação.
 
-O banco de dados e a área de trabalho da aplicação são configurados para utilizar a pasta de dados do usuário no Windows.
-
-O caminho utilizado pelo backend é:
+O diretório principal de dados é:
 
 ```text
 %LOCALAPPDATA%\NOVA-AI
@@ -417,87 +593,128 @@ O caminho utilizado pelo backend é:
 
 Essa pasta pode conter:
 
-- Banco de dados.
+- Banco de dados SQLite.
 - Histórico de conversas.
+- Dados de memória.
 - Arquivos da área de trabalho.
-- Outros dados utilizados pela aplicação.
+- Vídeos utilizados pela aplicação.
+- Configurações locais.
+- Credenciais protegidas.
 
-Antes de reinstalar ou remover o aplicativo, recomenda-se fazer uma cópia de segurança dos dados importantes.
+A aplicação também utiliza mecanismos de separação de dados por perfil.
+
+Recomenda-se realizar cópias de segurança dos dados importantes antes de reinstalar ou remover a aplicação.
 
 ---
 
 ## Segurança e privacidade
 
-A segurança é um aspecto importante da NOVA-AI, principalmente porque o projeto permite operações no computador.
+Como a NOVA-AI possui ferramentas capazes de interagir com o computador, a segurança é uma parte importante de sua arquitetura.
 
-Recomendações:
+O projeto utiliza mecanismos de validação, permissões e propostas de ações para controlar operações que podem modificar arquivos ou configurações.
 
-- Revise as operações antes de autorizá-las.
-- Não permita operações que você não compreenda.
-- Não compartilhe chaves de API.
-- Não publique arquivos `.env`.
-- Não envie senhas, tokens ou informações pessoais ao repositório.
-- Mantenha backups dos arquivos importantes.
-- Utilize modelos e serviços de IA de fontes confiáveis.
+### Mecanismos de proteção
 
-### Dados e serviços externos
+- Validação de caminhos autorizados.
+- Restrição de acesso a diretórios.
+- Proteção de operações em áreas sensíveis.
+- Confirmação explícita de ações propostas.
+- Validação de operações antes da execução.
+- Proteção contra remoção de componentes críticos.
+- Armazenamento protegido de credenciais no Windows.
 
-Quando o Gemini é utilizado, as solicitações são enviadas ao serviço do Google conforme as condições da API.
+### Autorizações
 
-Quando um modelo local do Ollama é utilizado, o processamento do modelo ocorre no próprio computador, embora recursos que dependam de internet possam realizar comunicações externas.
+Quando uma operação exige confirmação, a aplicação apresenta uma proposta para revisão.
 
-O comportamento exato depende do provedor e das ferramentas utilizadas.
+O usuário deve conferir os detalhes antes de autorizar.
+
+A inteligência artificial pode cometer erros. Portanto, recomenda-se não aprovar operações que não sejam compreendidas ou reconhecidas.
+
+### Dados enviados a serviços externos
+
+Quando o Google Gemini é utilizado, as solicitações encaminhadas ao modelo são processadas pelo serviço do Google, conforme suas políticas e condições.
+
+Quando o Ollama é utilizado, o processamento do modelo ocorre localmente, no computador.
+
+Entretanto, outras operações da aplicação podem depender de conexão com a internet.
+
+A utilização de modelos locais não significa que todas as funcionalidades da aplicação sejam necessariamente offline.
+
+---
+
+## Testes
+
+O projeto possui uma suíte de testes automatizados com módulos voltados a diferentes partes do backend.
+
+Entre as áreas contempladas estão:
+
+- Banco de dados.
+- Conversas.
+- Edição de conversas.
+- Memória.
+- Configurações de usuário.
+- Permissões.
+- Gerenciamento de arquivos.
+- Movimentação de arquivos.
+- Reconhecimento de solicitações relacionadas a drivers.
+- Validação e execução de propostas de atualização de drivers.
+
+### Executar os testes
+
+Na raiz do projeto:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+Durante a validação de desenvolvimento, foram aprovados **126 testes automatizados**, sem falhas ou erros naquela execução.
+
+Esse resultado representa os testes existentes e executados naquele momento. Não significa cobertura integral nem garantia de ausência de erros em todos os computadores e cenários.
+
+Além dos testes automatizados, a aplicação deve ser validada manualmente em diferentes ambientes Windows.
 
 ---
 
 ## Solução de problemas
 
-### A NOVA-AI informa que nenhuma IA está disponível
+### Nenhuma IA está disponível
 
 Verifique:
 
-- Se o Ollama está instalado.
-- Se o servidor do Ollama está em execução.
+- Se o provedor está configurado.
+- Se a chave do Gemini está válida.
+- Se o Ollama está instalado, caso seja utilizado.
+- Se o servidor do Ollama está respondendo.
 - Se existe um modelo instalado.
-- Se o nome do modelo está configurado corretamente.
-- Se a chave do Gemini foi configurada corretamente.
+- Se o nome do modelo está correto.
 
-Comando para listar modelos:
+Para consultar modelos locais:
 
 ```powershell
 ollama list
 ```
 
-### Erro ao executar o modelo pela GPU
+### Erro de conexão com o Ollama
 
-Verifique:
+Verifique se o serviço está disponível:
 
-- Driver da GPU.
-- Compatibilidade do driver com o mecanismo de execução.
-- Memória disponível.
-- Compatibilidade do modelo e do Ollama.
+```powershell
+Invoke-RestMethod http://127.0.0.1:11434/api/tags
+```
 
-Também é possível investigar a execução do modelo sem aceleração pela GPU, quando essa opção estiver disponível na configuração utilizada.
+Se o servidor não responder, verifique a instalação e a inicialização do Ollama.
 
-### Erro de chave do Gemini
+### Erro de conexão com o Gemini
 
 Confira:
 
-- Se a chave foi informada corretamente.
-- Se o arquivo `.env` está no local esperado.
-- Se a chave possui acesso ao modelo configurado.
-- Se a API está habilitada e dentro dos limites de utilização.
+- Se a chave foi configurada corretamente.
+- Se existe conexão com a internet.
+- Se o modelo selecionado está disponível.
+- Se a utilização da API está dentro dos limites do serviço.
 
-### Erro ao executar o frontend
-
-Dentro da pasta `frontend`, execute:
-
-```powershell
-npm install
-npm run build
-```
-
-### Erro de dependências Python
+### Erro ao instalar dependências Python
 
 Com o ambiente virtual ativado:
 
@@ -505,27 +722,24 @@ Com o ambiente virtual ativado:
 pip install -r requirements.txt
 ```
 
----
+### Erro no frontend
 
-## Desenvolvimento e testes
-
-Para verificar a sintaxe dos módulos Python:
+Dentro da pasta `frontend`:
 
 ```powershell
-python -m compileall backend
-```
-
-Para verificar o frontend:
-
-```powershell
-cd frontend
-npm run lint
+npm install
 npm run build
 ```
 
-Esses comandos verificam aspectos técnicos da aplicação, mas não substituem os testes funcionais.
+### Problemas com modelos locais
 
-O projeto continua sujeito a melhorias e testes em diferentes computadores e configurações de hardware.
+Verifique:
+
+- Memória RAM disponível.
+- Memória de vídeo disponível.
+- Compatibilidade do modelo.
+- Drivers da GPU.
+- Compatibilidade do Ollama com o hardware.
 
 ---
 
@@ -533,37 +747,58 @@ O projeto continua sujeito a melhorias e testes em diferentes computadores e con
 
 Contribuições são bem-vindas.
 
-Se você deseja colaborar:
+Se você deseja colaborar com o projeto:
 
 1. Faça um fork do repositório.
 2. Crie uma branch para sua alteração.
 3. Implemente a melhoria.
-4. Teste as alterações.
-5. Envie um Pull Request explicando o que foi modificado.
+4. Execute os testes aplicáveis.
+5. Documente as mudanças.
+6. Envie um Pull Request explicando o que foi modificado.
 
-Sugestões, correções e relatos de problemas também são úteis para a evolução do projeto.
+Relatos de problemas, sugestões e melhorias também são importantes para a evolução da NOVA-AI.
 
 Ao contribuir, evite enviar:
 
 - Chaves de API.
-- Senhas.
+- Senhas e tokens.
 - Arquivos pessoais.
-- Bancos de dados reais.
+- Bancos de dados com informações reais.
 - Executáveis desnecessários.
-- Modelos de IA pesados.
+- Modelos de inteligência artificial pesados.
 
 ---
 
 ## Licença
 
-A licença do projeto deverá ser definida pelo responsável pelo repositório.
+Este projeto está licenciado sob os termos da **MIT License**.
 
-Até que um arquivo de licença seja adicionado, não presuma que o código pode ser redistribuído ou utilizado livremente.
+Copyright (c) 2026 Kassio Silva Costa de Paula.
+
+A licença permite utilizar, copiar, modificar, distribuir e comercializar o software, desde que sejam mantidos os avisos de copyright e os termos exigidos pela licença.
+
+Consulte o arquivo [`LICENSE`](LICENSE) para acessar o texto completo.
 
 ---
 
-## Sobre
+## Sobre o desenvolvedor
 
-**NOVA-AI — Inteligência artificial integrada ao computador.**
+**Kassio Silva Costa de Paula**
 
-Projeto desenvolvido na área de Tecnologia da Informação e Desenvolvimento de Sistemas, com foco em inteligência artificial, automação e produtividade no Windows.
+Desenvolvedor da NOVA-AI, projeto criado na área de Tecnologia da Informação e Desenvolvimento de Sistemas.
+
+O projeto reúne estudos e desenvolvimento prático em:
+
+- Inteligência artificial.
+- Desenvolvimento de software.
+- Python e TypeScript.
+- Automação no Windows.
+- Desenvolvimento de aplicações desktop.
+- Integração entre sistemas.
+- Segurança e gerenciamento de permissões.
+
+### NOVA-AI
+
+**Inteligência artificial integrada ao computador.**
+
+Um projeto em evolução, com foco em produtividade, automação e integração entre inteligência artificial e Windows.

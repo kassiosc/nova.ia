@@ -1,4 +1,5 @@
-﻿import os
+﻿import ctypes
+import os
 import shutil
 import subprocess
 import threading
@@ -175,7 +176,7 @@ def wait_for_backend():
     return False
 
 
-def main():
+def _run_desktop():
     start_ollama_if_needed()
 
     backend_thread = threading.Thread(
@@ -209,5 +210,34 @@ def main():
         stop_ollama_if_started()
 
 
+
+def main():
+    # Impede duas instâncias do desktop no mesmo Windows.
+    kernel32 = ctypes.WinDLL('kernel32', use_last_error=True)
+    kernel32.CreateMutexW.argtypes = (ctypes.c_void_p, ctypes.c_bool, ctypes.c_wchar_p)
+    kernel32.CreateMutexW.restype = ctypes.c_void_p
+    kernel32.ReleaseMutex.argtypes = (ctypes.c_void_p,)
+    kernel32.ReleaseMutex.restype = ctypes.c_bool
+    kernel32.CloseHandle.argtypes = (ctypes.c_void_p,)
+    kernel32.CloseHandle.restype = ctypes.c_bool
+
+    ctypes.set_last_error(0)
+    mutex = kernel32.CreateMutexW(None, True, 'Local\\NOVA_AI_DESKTOP_INSTANCE')
+
+    if not mutex:
+        raise ctypes.WinError(ctypes.get_last_error())
+
+    if ctypes.get_last_error() == 183:
+        # Fecha o identificador extra sem liberar mutex de outra instância.
+        kernel32.CloseHandle(mutex)
+        print('[NOVA] Já existe uma instância em execução.')
+        return
+
+    try:
+        _run_desktop()
+    finally:
+        # Libera o mutex mesmo se a inicialização ou a janela falhar.
+        kernel32.ReleaseMutex(mutex)
+        kernel32.CloseHandle(mutex)
 if __name__ == "__main__":
     main()
